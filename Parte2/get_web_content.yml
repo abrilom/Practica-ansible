@@ -1,5 +1,5 @@
 - name: Test web content
-  hosts: vagrant1
+  hosts: localhost
   become: true
 
   tasks:
