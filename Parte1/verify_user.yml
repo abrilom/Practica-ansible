@@ -10,14 +10,35 @@
       check_mode: true
       register: carlos_check
 
-    - name: Carlos was created
+    - name: Verify the marta user exists
+      ansible.builtin.user:
+        name: marta
+      check_mode: true
+      register: marta_check
+
+    - name: Carlos and marta were created
       ansible.builtin.debug:
         msg: "Carlos was created"
       when: carlos_check['changed'] == false
+
+    - name: Marta was created
+      ansible.builtin.debug:
+        msg: "Marta was created"
+      when: marta_check['changed'] == false
 
     - name: Output carlos user status to file
       ansible.builtin.lineinfile:
         path: /home/student/verify.txt
         line: "Carlos was created"
         create: yes
-      when: carlos_check['changed'] == true
+      when: carlos_check['changed'] == false
+
+    - name: Output marta user status to file
+      ansible.builtin.lineinfile:
+        path: /home/student/verify.txt
+        line: "Marta was created"
+        create: yes
+      when: marta_check['changed'] == false
+
+
+

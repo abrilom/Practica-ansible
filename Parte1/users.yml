@@ -4,11 +4,10 @@
   become_method: sudo
   gather_facts: yes
 
-  vars:
+  vars_files:
+    - secret_users.yml
 
-    usuarios: 
-      - carlos
-      - marta
+  vars:
     packages: 
       - memcached
       - mariadb-server
