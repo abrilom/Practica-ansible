@@ -4,4 +4,4 @@
 - name: restart httpd
   ansible.builtin.yum:
     name: httpd
-    state: started
+    state: restarted
