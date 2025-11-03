@@ -1,0 +1,8 @@
+- name: instalar httpd
+  hosts: servidores
+  become: true
+
+  roles: 
+    - myvhost    
+
+

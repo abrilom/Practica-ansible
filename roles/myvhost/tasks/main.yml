@@ -1,0 +1,40 @@
+---
+# tasks file for myvhost
+#
+  - name: instalat httpd
+    ansible.builtin.yum:
+      name: httpd
+      state: present
+
+  - name: iniciar servicio httpd
+    ansible.builtin.service:
+      name: httpd
+      state: started
+
+  - name: copiar el fichero de configuracion
+    ansible.builtin.template:
+      src: vhost.conf.j2
+      dest: /etc/httpd/conf.d/vhost.conf
+      mode: "0644"
+    notify:
+      - restart httpd
+
+  - name: copiar el fichero index.html al hostname de cada host
+    ansible.builtin.copy:
+      src: index.html
+      dest: /var/www/vhosts/{{ ansible_hostname }}/
+      mode: "0644"
+
+  - name: permitir httpd en el puerto 80 en el firewall
+    ansible.posix.firewalld:
+      port: 80/tcp
+      state: enabled
+  
+  - name: permitir httpd en el puerto 443 en el firewall
+    ansible.posix.firewalld:
+      port: 443/tcp
+      state: enabled
+
+
+    
+

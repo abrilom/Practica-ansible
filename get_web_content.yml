@@ -1,0 +1,22 @@
+- name: Test web content
+  hosts: vagrant1
+  become: true
+
+  tasks:
+
+    - name: Retrieve web content and write to error log failure
+      block:
+
+        - name: Retrieve web content
+          ansible.builtin.uri:
+            url: http://vagrant1
+            return_content: yes
+          register: content
+
+      rescue:
+
+        - name: Write to error file
+          ansible.builtin.copy:
+            content: "{{ content }}"
+            dest: /home/vagrant/error.log
+            mode: "0644"
